@@ -30,7 +30,7 @@ public unsafe sealed partial class EvDevDevice : IDisposable
             using var eventFile = File.OpenRead(this.DevicePath);
             while (!cts.Token.IsCancellationRequested)
             {
-                eventFile.Read(buffer, 0, size);
+                eventFile.ReadExactly(buffer, 0, size);
                 inputEvent = (InputEvent)Marshal.PtrToStructure(handle.AddrOfPinnedObject(), typeof(InputEvent))!;
                 switch ((EvDevEventType)inputEvent.type)
                 {
