@@ -1,3 +1,4 @@
+using EvDevSharp.Enums;
 using EvDevSharp.InteropStructs;
 using System.ComponentModel;
 using System.Runtime.InteropServices;
@@ -79,7 +80,7 @@ public sealed unsafe partial class EvDevDevice : IDisposable
         int bitCount = (int)EvDevKeyCode.KEY_MAX;
         byte[] bits = new byte[(bitCount / 8) + 1];
 
-        _ = ioctl(fd, new CULong(EVIOCGBIT(EvDevEventType.EV_SYN, bitCount)), bits);
+        ioctl(fd, new CULong(EVIOCGBIT(EvDevEventType.EV_SYN, bitCount)), bits);
         List<EvDevEventType> supportedEvents = DecodeBits(bits).Cast<EvDevEventType>().ToList();
         foreach (EvDevEventType evType in supportedEvents)
         {
@@ -89,7 +90,7 @@ public sealed unsafe partial class EvDevDevice : IDisposable
             }
 
             Array.Clear(bits, 0, bits.Length);
-            _ = ioctl(fd, new CULong(EVIOCGBIT(evType, bitCount)), bits);
+            ioctl(fd, new CULong(EVIOCGBIT(evType, bitCount)), bits);
             RawEventCodes[evType] = DecodeBits(bits);
         }
 

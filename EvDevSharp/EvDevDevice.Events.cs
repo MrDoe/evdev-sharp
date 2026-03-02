@@ -1,3 +1,5 @@
+using EvDevSharp.EventArgs;
+
 namespace EvDevSharp;
 
 public sealed unsafe partial class EvDevDevice : IDisposable

@@ -1,6 +1,8 @@
+using EvDevSharp.Enums;
+
 namespace EvDevSharp.EventArgs;
 
-public class OnKeyEventArgs : EventArgs
+public class OnKeyEventArgs : System.EventArgs
 {
     public OnKeyEventArgs(EvDevKeyCode key, EvDevKeyValue value)
     {

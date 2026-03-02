@@ -1,6 +1,6 @@
 namespace EvDevSharp.EventArgs;
 
-public class EvDevEventArgs : EventArgs
+public class EvDevEventArgs : System.EventArgs
 {
     public EvDevEventArgs(int code, int value)
     {

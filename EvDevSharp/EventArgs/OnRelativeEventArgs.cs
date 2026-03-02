@@ -1,6 +1,8 @@
+using EvDevSharp.Enums;
+
 namespace EvDevSharp.EventArgs;
 
-public class OnRelativeEventArgs : EventArgs
+public class OnRelativeEventArgs : System.EventArgs
 {
     public OnRelativeEventArgs(EvDevRelativeAxisCode axis, int value)
     {

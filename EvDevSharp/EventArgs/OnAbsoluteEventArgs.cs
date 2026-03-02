@@ -1,6 +1,8 @@
+using EvDevSharp.Enums;
+
 namespace EvDevSharp.EventArgs;
 
-public class OnAbsoluteEventArgs : EventArgs
+public class OnAbsoluteEventArgs : System.EventArgs
 {
     public OnAbsoluteEventArgs(EvDevAbsoluteAxisCode axis, int value)
     {

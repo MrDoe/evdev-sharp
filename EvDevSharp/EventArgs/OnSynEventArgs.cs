@@ -1,6 +1,8 @@
+using EvDevSharp.Enums;
+
 namespace EvDevSharp.EventArgs;
 
-public class OnSynEventArgs : EventArgs
+public class OnSynEventArgs : System.EventArgs
 {
     public OnSynEventArgs(EvDevSynCode code, int value)
     {

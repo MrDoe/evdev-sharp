@@ -1,4 +1,6 @@
 using EvDevSharp.InteropStructs;
+using EvDevSharp.Enums;
+using EvDevSharp.EventArgs;
 using System.Runtime.InteropServices;
 
 namespace EvDevSharp;
