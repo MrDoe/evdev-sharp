@@ -1,4 +1,4 @@
-namespace EvDevSharp;
+namespace EvDevSharp.Enums;
 
 public enum EvDevRelativeAxisCode
 {
@@ -13,5 +13,5 @@ public enum EvDevRelativeAxisCode
     REL_WHEEL = 0x08,
     REL_MISC = 0x09,
     REL_MAX = 0x0f,
-    REL_CNT = (REL_MAX + 1),
+    REL_CNT = REL_MAX + 1,
 }

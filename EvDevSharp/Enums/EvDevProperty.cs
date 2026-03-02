@@ -1,4 +1,4 @@
-namespace EvDevSharp;
+namespace EvDevSharp.Enums;
 
 public enum EvDevProperty
 {
@@ -10,5 +10,5 @@ public enum EvDevProperty
     INPUT_PROP_POINTING_STICK = 0x05,
     INPUT_PROP_ACCELEROMETER = 0x06,
     INPUT_PROP_MAX = 0x1f,
-    INPUT_PROP_CNT = (INPUT_PROP_MAX + 1),
+    INPUT_PROP_CNT = INPUT_PROP_MAX + 1,
 }

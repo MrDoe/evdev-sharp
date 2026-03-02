@@ -1,4 +1,4 @@
-namespace EvDevSharp;
+namespace EvDevSharp.Enums;
 
 public enum EvDevAbsoluteAxisCode
 {
@@ -44,5 +44,5 @@ public enum EvDevAbsoluteAxisCode
     ABS_MT_TOOL_X = 0x3c,
     ABS_MT_TOOL_Y = 0x3d,
     ABS_MAX = 0x3f,
-    ABS_CNT = (ABS_MAX + 1),
+    ABS_CNT = ABS_MAX + 1,
 }

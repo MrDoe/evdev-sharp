@@ -1,4 +1,4 @@
-namespace EvDevSharp;
+namespace EvDevSharp.Enums;
 
 public enum EvDevKeyCode
 {
@@ -565,5 +565,5 @@ public enum EvDevKeyCode
     BTN_TRIGGER_HAPPY40 = 0x2e7,
     KEY_MIN_INTERESTING = KEY_MUTE,
     KEY_MAX = 0x2ff,
-    KEY_CNT = (KEY_MAX + 1),
+    KEY_CNT = KEY_MAX + 1,
 }

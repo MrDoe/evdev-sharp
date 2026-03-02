@@ -1,4 +1,4 @@
-namespace EvDevSharp;
+namespace EvDevSharp.Enums;
 
 public enum EvDevEventType
 {
@@ -15,5 +15,5 @@ public enum EvDevEventType
     EV_PWR = 0x16,
     EV_FF_STATUS = 0x17,
     EV_MAX = 0x1f,
-    EV_CNT = (EV_MAX + 1),
+    EV_CNT = EV_MAX + 1,
 }

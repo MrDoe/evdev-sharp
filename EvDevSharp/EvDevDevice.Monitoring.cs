@@ -1,9 +1,9 @@
-using System.Runtime.InteropServices;
 using EvDevSharp.InteropStructs;
+using System.Runtime.InteropServices;
 
 namespace EvDevSharp;
 
-public unsafe sealed partial class EvDevDevice : IDisposable
+public sealed unsafe partial class EvDevDevice : IDisposable
 {
     private Task? monitoringTask;
     private CancellationTokenSource? cts;
@@ -14,7 +14,9 @@ public unsafe sealed partial class EvDevDevice : IDisposable
     public void StartMonitoring()
     {
         if (cts is not null && !cts.IsCancellationRequested)
+        {
             return;
+        }
 
         cts = new();
         monitoringTask = Task.Run(Monitor);
@@ -27,7 +29,7 @@ public unsafe sealed partial class EvDevDevice : IDisposable
 
             GCHandle handle = GCHandle.Alloc(buffer, GCHandleType.Pinned);
 
-            using var eventFile = File.OpenRead(this.DevicePath);
+            using FileStream eventFile = File.OpenRead(DevicePath);
             while (!cts.Token.IsCancellationRequested)
             {
                 eventFile.ReadExactly(buffer, 0, size);
@@ -97,7 +99,10 @@ public unsafe sealed partial class EvDevDevice : IDisposable
         monitoringTask?.Wait();
     }
 
-    public void Dispose() => StopMonitoring();
+    public void Dispose()
+    {
+        StopMonitoring();
+    }
 
     ~EvDevDevice() => StopMonitoring();
 }

@@ -1,9 +1,11 @@
-namespace EvDevSharp;
+namespace EvDevSharp.EventArgs;
 
 public class OnRelativeEventArgs : EventArgs
 {
-    public OnRelativeEventArgs(EvDevRelativeAxisCode axis, int value) =>
+    public OnRelativeEventArgs(EvDevRelativeAxisCode axis, int value)
+    {
         (Axis, Value) = (axis, value);
+    }
 
     public EvDevRelativeAxisCode Axis { get; set; }
     public int Value { get; set; }

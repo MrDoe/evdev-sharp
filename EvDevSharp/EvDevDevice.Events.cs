@@ -1,6 +1,6 @@
 namespace EvDevSharp;
 
-public unsafe sealed partial class EvDevDevice : IDisposable
+public sealed unsafe partial class EvDevDevice : IDisposable
 {
     public delegate void OnSynEventHandler(object sender, OnSynEventArgs e);
     ///<summary>This event corresponds to evdev EV_SYN event type.</summary>
